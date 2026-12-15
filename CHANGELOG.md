@@ -1,3 +1,9 @@
+## [6.1.1-dev.3](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.1.1-dev.2...6.1.1-dev.3) (2026-12-15)
+
+### Bug Fixes
+
+* accept @mui/material 7.3 again and stop at v10 ([e916f9a](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/e916f9aaec08a85d6a25b6951f4694e0b8f50bdf))
+
 ## [6.1.1-dev.2](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.1.1-dev.1...6.1.1-dev.2) (2026-12-15)
 
 ### Bug Fixes
