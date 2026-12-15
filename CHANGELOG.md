@@ -11,6 +11,35 @@
 
 * render table cells in the theme's own body1 (Open Sans) ([b646775](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/b6467759396aad5f2c679c9688f42d0d57835447)), closes [InformaticsMatters/squonk2-data-manager-ui#2247](https://github.com/InformaticsMatters/squonk2-data-manager-ui/issues/2247)
 
+# [6.1.0](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.0.1...6.1.0) (2026-09-01)
+
+
+### Features
+
+* draw a focus ring around whatever the keyboard is standing on ([831e874](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/831e874aa89897d40f810b192b29f5fd91cf6898))
+
+## [6.0.1](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.0.0...6.0.1) (2026-05-11)
+
+
+### Bug Fixes
+
+* support mui v9 ([a60a5e3](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/a60a5e3f00df7701e6db6a935fae25fe763d8e48))
+
+# [6.0.0](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/5.0.0...6.0.0) (2025-12-30)
+
+
+* perf!: enable native colour in theme ([d93d059](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/d93d05988cc9751c7cbf0ff04bd7b4b4d78ba962))
+
+
+### Bug Fixes
+
+* add @emotion/react and @emotion/styled as peer dependencies in package.json to fix transpilation issue ([442856e](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/442856e290f3e23eb8a0b9e1a52c4f7840427181))
+
+
+### BREAKING CHANGES
+
+* @mui/material >= 7.3 is now required
+
 # [6.0.0-dev.1](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/5.0.0...6.0.0-dev.1) (2025-12-30)
 
 

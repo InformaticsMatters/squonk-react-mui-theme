@@ -4,7 +4,7 @@
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "target": "es2022",
+    "target": "esnext",
     "verbatimModuleSyntax": true,
     "allowJs": true,
     "resolveJsonModule": true,
@@ -20,23 +20,18 @@
     "module": "ESNext",
     "noEmit": true,
     // If code runs in the DOM
-    "lib": [
-      "es2022",
-      "DOM",
-      "DOM.Iterable"
-    ],
+    "lib": ["ESNext", "DOM"],
     // If code doesn't run in the DOM
     // "lib": [
     //   "es2022"
     // ]
     /* If you're building for a library: */
     "declaration": true,
+    "types": ["node"],
     /* If you're building for a library in a monorepo: */
     // "composite": true,
     "sourceMap": true,
     "declarationMap": true
   },
-  "exclude": [
-    "dist"
-  ]
+  "exclude": ["dist"]
 }
