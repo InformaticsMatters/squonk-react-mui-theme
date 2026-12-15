@@ -65,6 +65,8 @@ const baseTheme = createTheme({
   cssVariables: { nativeColor: true, colorSchemeSelector: ".mode-%s" },
 
   components: {
+    // The shallow shadow it had before MUI's default of 4.
+    MuiAppBar: { defaultProps: { elevation: 1 } },
     MuiToolbar: {
       styleOverrides: {
         root: { minHeight: 80 },
