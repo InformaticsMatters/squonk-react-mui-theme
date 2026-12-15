@@ -1,3 +1,9 @@
+## [6.1.2](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.1.1...6.1.2) (2026-12-15)
+
+### Bug Fixes
+
+* **theme:** give AppBar elevation 1 to restore its shallow shadow ([abe6557](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/abe655757e7d53573002096b001c2681869782c5))
+
 ## [6.1.1](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.1.0...6.1.1) (2026-12-15)
 
 ### Bug Fixes
