@@ -78,11 +78,6 @@ const baseTheme = createTheme({
       },
     },
     MuiTabs: { styleOverrides: { root: { minHeight: 60 } } },
-    MuiIconButton: {
-      styleOverrides: {
-        root: ({ theme }) => ({ ":hover": { backgroundColor: theme.vars.palette.action.hover } }),
-      },
-    },
     MuiTableCell: {
       styleOverrides: {
         // The theme being built, not the throwaway one above: that carries MUI's Roboto body1 and
