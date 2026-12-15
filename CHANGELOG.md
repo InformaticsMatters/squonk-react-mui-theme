@@ -1,3 +1,14 @@
+## [6.1.1](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.1.0...6.1.1) (2026-12-15)
+
+### Bug Fixes
+
+* accept @mui/material 7.3 again and stop at v10 ([e916f9a](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/e916f9aaec08a85d6a25b6951f4694e0b8f50bdf))
+* leave the @mui/material peer range open above 7.3 ([ef582f9](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/ef582f9b859c9630599dd9150807128a66233611))
+* render table cells in the theme's own body1 (Open Sans) ([b646775](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/b6467759396aad5f2c679c9688f42d0d57835447)), closes [InformaticsMatters/squonk2-data-manager-ui#2247](https://github.com/InformaticsMatters/squonk2-data-manager-ui/issues/2247)
+* **theme:** make icon button hover visible in dark mode ([1e085d5](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/1e085d5cbf1b98fce1c1c48113506fb154ac6928)), closes [InformaticsMatters/squonk2-data-manager-ui#2249](https://github.com/InformaticsMatters/squonk2-data-manager-ui/issues/2249)
+* **theme:** use MUI v9's own icon button hover ([068e5a3](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/068e5a300ce19240593f679d248a56c150ec032b))
+* **theme:** use MUI's default shadows for Paper and AppBar ([a8d38e0](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/a8d38e09900adf11dc0cbc32ae65f783e8a3b7b0)), closes [InformaticsMatters/squonk2-data-manager-ui#2250](https://github.com/InformaticsMatters/squonk2-data-manager-ui/issues/2250)
+
 ## [6.1.1-dev.4](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.1.1-dev.3...6.1.1-dev.4) (2026-12-15)
 
 ### Bug Fixes
