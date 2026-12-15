@@ -1,3 +1,9 @@
+# [6.0.0-dev.2](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.0.0-dev.1...6.0.0-dev.2) (2026-12-15)
+
+### Bug Fixes
+
+* render table cells in the theme's own body1 (Open Sans) ([b646775](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/b6467759396aad5f2c679c9688f42d0d57835447)), closes [InformaticsMatters/squonk2-data-manager-ui#2247](https://github.com/InformaticsMatters/squonk2-data-manager-ui/issues/2247)
+
 # [6.0.0-dev.1](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/5.0.0...6.0.0-dev.1) (2025-12-30)
 
 
