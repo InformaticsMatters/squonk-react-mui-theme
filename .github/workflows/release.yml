@@ -14,48 +14,90 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel: a cancelled run can publish to npm and skip its release commit and tag.
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     environment: semantic-release
+    outputs:
+      new_release_published: ${{ steps.semantic.outputs.new_release_published }}
+      new_release_version: ${{ steps.semantic.outputs.new_release_version }}
+      release_sha: ${{ steps.release-sha.outputs.sha }}
     steps:
+      - uses: actions/create-github-app-token@v3.4.0
+        id: app-token
+        with:
+          # Takes the numeric App ID: GitHub accepts it in place of the Client ID.
+          client-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6.1.1
         with:
-          version: 10.24.0
           run_install: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: 24
+          node-version: 26.14.0
           cache: pnpm
 
-      - name: Upgrade npm to latest
-        run: npm install -g npm@latest
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm ci
 
       - name: Build package
         run: pnpm build
 
-      - uses: actions/create-github-app-token@v2
-        id: app-token
-        with:
-          app-id: ${{ secrets.APP_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-
+      # Runs the pinned CLI rather than cycjimmy/semantic-release-action, which always runs on
+      # GitHub's node24 runtime and installs its own copy of semantic-release.
       - name: Semantic Release
-        uses: cycjimmy/semantic-release-action@v6
         id: semantic
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-          SEMANTIC_RELEASE_DEBUG: true
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          HUSKY: 0
+        run: |
+          pnpm exec semantic-release --debug
+          # @semantic-release/git tags its release commit; release commits are [skip ci], so a
+          # tag on HEAD only exists when this run published.
+          version=$(git tag --points-at HEAD | head -n 1)
+          if [ -n "$version" ]; then
+            echo "new_release_published=true" >> "$GITHUB_OUTPUT"
+            echo "new_release_version=$version" >> "$GITHUB_OUTPUT"
+          else
+            echo "new_release_published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Capture release SHA
+        id: release-sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # A separate job so a failure here never fails the release itself.
+  sync-dev:
+    needs: release
+    if: github.ref_name == 'main' && needs.release.outputs.new_release_published == 'true'
+    runs-on: ubuntu-latest
+    environment: semantic-release
+    steps:
+      - uses: actions/create-github-app-token@v3.4.0
+        id: app-token
+        with:
+          # Takes the numeric App ID: GitHub accepts it in place of the Client ID.
+          client-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
+      # force=false only fast-forwards, so this fails rather than drop commits pushed to dev since.
+      - name: Fast-forward dev to the release commit
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: >
+          gh api -X PATCH "repos/${{ github.repository }}/git/refs/heads/dev"
+          -f sha=${{ needs.release.outputs.release_sha }} -F force=false

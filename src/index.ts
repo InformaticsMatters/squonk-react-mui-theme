@@ -2,7 +2,7 @@ import { createTheme } from "@mui/material";
 
 const family = ["'Open Sans'", "Verdana", "Geneva", "Tahoma", "sans-serif"].join(", ");
 
-const { breakpoints, shadows, palette, typography } = createTheme({ typography: { fontSize: 14 } });
+const { breakpoints, typography } = createTheme({ typography: { fontSize: 14 } });
 
 const squonkPalette = {
   primary: {
@@ -65,7 +65,6 @@ const baseTheme = createTheme({
   cssVariables: { nativeColor: true, colorSchemeSelector: ".mode-%s" },
 
   components: {
-    MuiAppBar: { styleOverrides: { root: { boxShadow: shadows[1] } } },
     MuiToolbar: {
       styleOverrides: {
         root: { minHeight: 80 },
@@ -79,18 +78,14 @@ const baseTheme = createTheme({
       },
     },
     MuiTabs: { styleOverrides: { root: { minHeight: 60 } } },
-    MuiIconButton: {
-      styleOverrides: { root: { ":hover": { backgroundColor: "rgba(0, 0, 0, 0.03)" } } },
-    },
-    MuiPaper: {
-      styleOverrides: {
-        elevation1: { boxShadow: "0 0 0 1px rgba(63,63,68,0.05), 0 1px 3px 0 rgba(63,63,68,0.15)" },
-        elevation2: { boxShadow: "0 0 0 1px rgba(63,63,68,0.05), 0 1px 3px 0 rgba(63,63,68,0.15)" },
-      },
-    },
     MuiTableCell: {
       styleOverrides: {
-        root: { ...typography.body1, borderBottom: `1px solid ${palette.divider}` },
+        // The theme being built, not the throwaway one above: that carries MUI's Roboto body1 and
+        // a light-only divider.
+        root: ({ theme }) => ({
+          ...theme.typography.body1,
+          borderBottom: `1px solid ${theme.vars.palette.divider}`,
+        }),
       },
     },
     MuiTypography: { styleOverrides: { gutterBottom: { marginBottom: 8 } } },
