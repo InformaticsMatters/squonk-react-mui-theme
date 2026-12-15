@@ -8,7 +8,7 @@ const family = [
   "sans-serif",
 ].join(", ");
 
-const { breakpoints, shadows, palette, typography } = createTheme({
+const { breakpoints, shadows, typography } = createTheme({
   typography: { fontSize: 14 },
 });
 
@@ -111,10 +111,12 @@ const baseTheme = createTheme({
     },
     MuiTableCell: {
       styleOverrides: {
-        root: {
-          ...typography.body1,
-          borderBottom: `1px solid ${palette.divider}`,
-        },
+        // The theme being built, not the throwaway one above: that carries MUI's Roboto body1 and
+        // a light-only divider.
+        root: ({ theme }) => ({
+          ...theme.typography.body1,
+          borderBottom: `1px solid ${theme.vars.palette.divider}`,
+        }),
       },
     },
     MuiTypography: {
