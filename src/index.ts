@@ -8,7 +8,7 @@ const family = [
   "sans-serif",
 ].join(", ");
 
-const { breakpoints, shadows, typography } = createTheme({
+const { breakpoints, typography } = createTheme({
   typography: { fontSize: 14 },
 });
 
@@ -46,13 +46,6 @@ const baseTheme = createTheme({
   },
 
   components: {
-    MuiAppBar: {
-      styleOverrides: {
-        root: {
-          boxShadow: shadows[1],
-        },
-      },
-    },
     MuiToolbar: {
       styleOverrides: {
         root: {
@@ -95,18 +88,6 @@ const baseTheme = createTheme({
             backgroundColor: theme.vars.palette.action.hover,
           },
         }),
-      },
-    },
-    MuiPaper: {
-      styleOverrides: {
-        elevation1: {
-          boxShadow:
-            "0 0 0 1px rgba(63,63,68,0.05), 0 1px 3px 0 rgba(63,63,68,0.15)",
-        },
-        elevation2: {
-          boxShadow:
-            "0 0 0 1px rgba(63,63,68,0.05), 0 1px 3px 0 rgba(63,63,68,0.15)",
-        },
       },
     },
     MuiTableCell: {
