@@ -1,3 +1,10 @@
+# [6.0.0-dev.3](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.0.0-dev.2...6.0.0-dev.3) (2026-12-15)
+
+### Bug Fixes
+
+* **theme:** make icon button hover visible in dark mode ([1e085d5](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/1e085d5cbf1b98fce1c1c48113506fb154ac6928)), closes [InformaticsMatters/squonk2-data-manager-ui#2249](https://github.com/InformaticsMatters/squonk2-data-manager-ui/issues/2249)
+* **theme:** use MUI's default shadows for Paper and AppBar ([a8d38e0](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/a8d38e09900adf11dc0cbc32ae65f783e8a3b7b0)), closes [InformaticsMatters/squonk2-data-manager-ui#2250](https://github.com/InformaticsMatters/squonk2-data-manager-ui/issues/2250)
+
 # [6.0.0-dev.2](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.0.0-dev.1...6.0.0-dev.2) (2026-12-15)
 
 ### Bug Fixes
