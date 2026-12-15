@@ -13,7 +13,7 @@
     ":disableRateLimiting"
   ],
   "labels": ["dependencies"],
-  "constraints": { "pnpm": "10" },
+  "constraints": { "pnpm": "12" },
   "baseBranchPatterns": ["dev"],
   "minimumReleaseAge": "2 days"
 }
