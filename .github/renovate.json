@@ -12,14 +12,8 @@
     ":semanticCommitTypeAll(chore)",
     ":disableRateLimiting"
   ],
-  "labels": [
-    "dependencies"
-  ],
-  "constraints": {
-    "pnpm": "10"
-  },
-  "baseBranchPatterns": [
-    "dev"
-  ],
+  "labels": ["dependencies"],
+  "constraints": { "pnpm": "10" },
+  "baseBranchPatterns": ["dev"],
   "minimumReleaseAge": "2 days"
 }
