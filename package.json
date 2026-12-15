@@ -1,6 +1,6 @@
 {
   "name": "@squonk/mui-theme",
-  "version": "6.1.1-dev.3",
+  "version": "6.1.1-dev.4",
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "description": "MUI theme used on Squonk products",
@@ -19,8 +19,8 @@
   "publishConfig": {
     "exports": {
       ".": {
-        "require": "./dist/index.cjs",
-        "import": "./dist/index.js"
+        "import": "./dist/index.js",
+        "require": "./dist/index.cjs"
       },
       "./package.json": "./package.json"
     }

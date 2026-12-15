@@ -1,3 +1,9 @@
+## [6.1.1-dev.4](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.1.1-dev.3...6.1.1-dev.4) (2026-12-15)
+
+### Bug Fixes
+
+* leave the @mui/material peer range open above 7.3 ([ef582f9](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/ef582f9b859c9630599dd9150807128a66233611))
+
 ## [6.1.1-dev.3](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.1.1-dev.2...6.1.1-dev.3) (2026-12-15)
 
 ### Bug Fixes
