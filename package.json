@@ -37,7 +37,7 @@
     "format": "eslint --fix --cache --max-warnings=0"
   },
   "peerDependencies": {
-    "@mui/material": ">=8.0",
+    "@mui/material": "^7.3.0 || ^9.0.0",
     "@emotion/react": ">=11",
     "@emotion/styled": ">=11"
   },
