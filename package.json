@@ -29,7 +29,7 @@
     "node": ">=22.22.2"
   },
   "scripts": {
-    "prepare": "husky install",
+    "prepare": "husky",
     "build": "tsdown",
     "start": "tsdown --watch",
     "tsc": "tsc --pretty --noEmit",
@@ -48,7 +48,7 @@
     "@semantic-release/git": "11.0.1",
     "@squonk/eslint-config": "3.1.1",
     "@types/node": "26.6.12",
-    "eslint": "9.25.1",
+    "eslint": "10.17.0",
     "husky": "9.1.7",
     "lint-staged": "17.7.0",
     "prettier": "3.10.3",
