@@ -1,3 +1,9 @@
+## [6.1.1-dev.2](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.1.1-dev.1...6.1.1-dev.2) (2026-12-15)
+
+### Bug Fixes
+
+* **theme:** use MUI v9's own icon button hover ([068e5a3](https://github.com/InformaticsMatters/squonk-react-mui-theme/commit/068e5a300ce19240593f679d248a56c150ec032b))
+
 ## [6.1.1-dev.1](https://github.com/InformaticsMatters/squonk-react-mui-theme/compare/6.1.0...6.1.1-dev.1) (2026-12-15)
 
 ### Bug Fixes
