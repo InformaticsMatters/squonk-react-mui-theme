@@ -90,11 +90,11 @@ const baseTheme = createTheme({
     },
     MuiIconButton: {
       styleOverrides: {
-        root: {
+        root: ({ theme }) => ({
           ":hover": {
-            backgroundColor: "rgba(0, 0, 0, 0.03)",
+            backgroundColor: theme.vars.palette.action.hover,
           },
-        },
+        }),
       },
     },
     MuiPaper: {
